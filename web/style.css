@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; }
+main { max-width: 720px; }
+button { padding: .6rem 1rem; border: 1px solid #ccc; cursor: pointer; }
+pre { background: #f7f7f7; padding: 1rem; border-radius: .5rem; }

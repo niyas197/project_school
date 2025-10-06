@@ -1,0 +1,19 @@
+# Environment variables
+.env
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.env/
+.env.*
+
+# Docker
+pgdata/
+*.log
+
+# IDE / editor
+.vscode/
+.idea/
