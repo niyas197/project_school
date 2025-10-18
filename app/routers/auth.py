@@ -6,10 +6,19 @@ from ..database import get_db
 from ..auth import hash_password, verify_password, create_access_token, create_refresh_token, decode_token, revoke_refresh_token_by_jti, revoke_all_refresh_tokens_for_user
 from ..deps import get_current_user
 from datetime import datetime, timezone
-
+from passlib.context import CryptContext    
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+def hash_password(password: str) -> str:
+    """Hashes a plain password using bcrypt."""
+    return pwd_context.hash(password)
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verifies a plain password against its hashed version."""
+    return pwd_context.verify(plain_password, hashed_password)
 
 @router.post("/signup", response_model=schemas.UserOut, status_code=201)
 def signup(payload: schemas.UserCreate, db: Session = Depends(get_db)):
